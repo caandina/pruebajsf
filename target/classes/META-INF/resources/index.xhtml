@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <!-- CRITICAL: Use <h:head>, NOT <head> -->
+    <h:head>
+        <title>PrimeFaces Hello World - Spring Boot</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <p:panel header="PrimeFaces + JSF + Spring Boot Example" style="margin: 50px auto; max-width: 600px;">
+                
+                <p:messages id="messages" showDetail="true" autoUpdate="true" />
+
+                <h:panelGrid columns="2" cellpadding="10" style="width: 100%;">
+                    
+                    <p:outputLabel for="name" value="Enter your name:" />
+                    <p:inputText id="name" value="#{indexView.name}" required="true" />
+
+                    <p:spacer />
+
+                    <p:commandButton value="Say Hello" 
+                                     action="#{indexView.submit}" 
+                                     update="greeting messages" 
+                                     process="@form"
+                                     style="width: 150px;" />
+
+                </h:panelGrid>
+
+                <!-- This greeting will be updated via AJAX -->
+                <p:outputPanel id="greeting">
+                    <h:outputText value="#{indexView.greeting}" 
+                                  style="font-size: 24px; font-weight: bold; color: #007ad9;"
+                                  rendered="#{not empty indexView.greeting}" />
+                </p:outputPanel>
+
+                <!-- Dummy hidden component to FORCE PrimeFaces JS loading (optional but helpful on simple pages) -->
+                <p:commandButton id="hiddenBtn" style="display:none;" />
+
+            </p:panel>
+        </h:form>
+
+        <!-- Optional: Show PrimeFaces version for debugging -->
+        <h:outputText value="PrimeFaces version: #{primeFacesContext.version}" 
+                      style="position: fixed; bottom: 10px; right: 10px; color: gray; font-size: small;" />
+    </h:body>
+</html>
